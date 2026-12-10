@@ -7,7 +7,7 @@ export default defineConfig({
     react(),
     VitePWA({
       registerType: 'autoUpdate',
-      includeAssets: ['icons/*', 'demo/*', 'onboarding/*'],
+      includeAssets: ['icons/*', 'demo/*', 'onboarding/*', 'landing/*'],
       manifest: {
         name: 'Fisura — Reporte de daños estructurales',
         short_name: 'Fisura',

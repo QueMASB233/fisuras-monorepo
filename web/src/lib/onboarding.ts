@@ -5,37 +5,43 @@ export interface OnboardingSlide {
   title: string;
   subtitle: string;
   icon: OnboardingIcon;
+  focus: string;
 }
 
 export const ONBOARDING: OnboardingSlide[] = [
   {
-    src: '/onboarding/01-mapa.png',
-    title: 'Mira el riesgo en tu zona',
-    subtitle: 'Un mapa de calor muestra dónde hay más daños estructurales reportados en Ecuador.',
+    src: '/landing/01-mapa.jpg',
+    title: 'El daño se ve antes del colapso.',
+    subtitle: 'Un mapa de calor junta los reportes. San Vicente, Manabí y el resto de Ecuador, después de las lluvias.',
     icon: 'map',
+    focus: 'center 42%',
   },
   {
-    src: '/onboarding/02-reportar.png',
-    title: 'Reporta en 30 segundos',
-    subtitle: 'Toma una foto, elige la urgencia y tu ubicación se agrega sola.',
+    src: '/landing/02-reportar.jpg',
+    title: 'Reporta con una foto.',
+    subtitle: 'Ubicación, categoría y urgencia. Puedes hacerlo sin crear una cuenta.',
     icon: 'camera',
+    focus: 'center top',
   },
   {
-    src: '/onboarding/03-visor.png',
-    title: 'Toca el mapa y mira los daños',
-    subtitle: 'Toca cualquier zona caliente para ver los reportes con sus fotos.',
+    src: '/landing/03-visor.jpg',
+    title: 'Toca el calor y mira el daño.',
+    subtitle: 'Cada punto abre los reportes de esa zona, con la foto y la urgencia.',
     icon: 'hand',
+    focus: 'center',
   },
   {
-    src: '/onboarding/04-confirmar.png',
-    title: '¿Tú también lo viste?',
-    subtitle: 'Toca el ojo para confirmar un reporte. Más confirmaciones, más prioridad.',
+    src: '/landing/04-confirmar.jpg',
+    title: 'Si tú también lo viste, confírmalo.',
+    subtitle: 'El ojo sube la prioridad. Más confirmaciones, más arriba en la lista.',
     icon: 'eye',
+    focus: 'center',
   },
   {
-    src: '/onboarding/05-autoridad.png',
-    title: 'Las autoridades actúan',
-    subtitle: 'Ven las zonas en mayor peligro y marcan los daños como resueltos con evidencia.',
+    src: '/landing/05-autoridad.jpg',
+    title: 'La autoridad cierra con evidencia.',
+    subtitle: 'Ve el ranking de zonas, marca en revisión y resuelve con la foto del después.',
     icon: 'shield',
+    focus: 'center top',
   },
 ];
