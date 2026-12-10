@@ -24,6 +24,9 @@ export function haptic(ms = 10) {
 export function authErrorMessage(error: { message: string; code?: string }): string {
   const code = (error.code ?? '').toLowerCase();
   const message = error.message.toLowerCase();
+  if (code === 'anonymous_provider_disabled' || message.includes('anonymous sign-ins are disabled')) {
+    return 'Entrar sin cuenta está apagado. En Supabase activa Authentication → Sign In / Providers → Allow anonymous sign-ins.';
+  }
   if (code === 'email_address_not_authorized' || message.includes('not authorized')) {
     return 'Supabase rechazó el correo. En Authentication → Email apaga Confirm email y crea la cuenta otra vez.';
   }
