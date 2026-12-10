@@ -272,16 +272,18 @@ export function AuthorityDashboard() {
         </div>
       </section>
 
-      <section className={clsx('relative h-dvh min-h-0', tab !== 'mapa' && 'max-lg:hidden')}>
+      <section className={clsx('relative isolate h-dvh min-h-0 overflow-hidden', tab !== 'mapa' && 'max-lg:hidden')}>
+        <div className="absolute inset-0 z-0 overflow-hidden">
+          <BaseMap onMap={onMap}>
+            <HeatLayer refreshKey={heatKey} />
+            <MapTapHandler onOpen={onOpenNear} />
+          </BaseMap>
+        </div>
         <div className="absolute inset-x-0 top-0 z-20 flex justify-end p-4 lg:hidden" style={{ paddingTop: 'max(12px, env(safe-area-inset-top))' }}>
           <button type="button" onClick={() => setTab('zonas')} className="glass rounded-full px-4 py-2 text-[15px] font-semibold">
             Zonas
           </button>
         </div>
-        <BaseMap onMap={onMap}>
-          <HeatLayer refreshKey={heatKey} />
-          <MapTapHandler onOpen={onOpenNear} />
-        </BaseMap>
       </section>
 
       <ReportDrawer

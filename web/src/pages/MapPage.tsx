@@ -116,16 +116,18 @@ export function MapPage() {
   const initial = (profile?.display_name || user?.email || 'F').trim().charAt(0).toUpperCase();
 
   return (
-    <div className="fixed inset-0 bg-black text-white" style={{ ['--sheet-offset' as string]: `${sheetHeight}px` }}>
-      <BaseMap onMap={onMap}>
-        <HeatLayer refreshKey={refreshKey} onError={onHeatError} />
-        <MapTapHandler onOpen={onOpenNear} />
-        <ViewportSync onBounds={onBounds} />
-        {me && <UserDot lat={me.lat} lng={me.lng} />}
-        {pulses.map((pulse) => (
-          <PulseDot key={pulse.id} lat={pulse.lat} lng={pulse.lng} />
-        ))}
-      </BaseMap>
+    <div className="fixed inset-0 isolate bg-black text-white" style={{ ['--sheet-offset' as string]: `${sheetHeight}px` }}>
+      <div className="absolute inset-0 z-0 overflow-hidden">
+        <BaseMap onMap={onMap}>
+          <HeatLayer refreshKey={refreshKey} onError={onHeatError} />
+          <MapTapHandler onOpen={onOpenNear} />
+          <ViewportSync onBounds={onBounds} />
+          {me && <UserDot lat={me.lat} lng={me.lng} />}
+          {pulses.map((pulse) => (
+            <PulseDot key={pulse.id} lat={pulse.lat} lng={pulse.lng} />
+          ))}
+        </BaseMap>
+      </div>
 
       <header
         className="pointer-events-none absolute inset-x-0 top-0 z-20 flex items-start justify-between gap-3 px-4"
