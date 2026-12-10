@@ -118,7 +118,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
       async signOut() {
         await supabase.auth.signOut();
         setSession(null);
-        navigate('/bienvenida', { replace: true });
+        navigate('/inicio', { replace: true });
       },
     };
   }, [session, loading, navigate]);

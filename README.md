@@ -8,7 +8,7 @@ En el proyecto de Supabase:
 
 1. Authentication → Sign In / Providers → Email: **Enabled**, **Confirm email OFF**, **Secure email change OFF**.
 2. **Allow anonymous sign-ins ON**. No actives MFA, magic link, OTP ni recuperación de contraseña.
-3. SQL Editor: pega y corre `supabase/001_init.sql` y después `supabase/002_seed.sql` (el seed, una sola vez).
+3. SQL Editor: pega y corre `supabase/001_init.sql` y después `supabase/002_seed.sql` (el seed, una sola vez). Luego `supabase/003_fotos.sql`, que asigna a cada reporte del seed una foto real acorde a su categoría.
 4. Crea el usuario de autoridad a mano (Add user, Auto Confirm) y luego:
 
 ```sql
@@ -19,10 +19,14 @@ where id = (select id from auth.users where email = 'autoridad@fisura.ec');
 
 El final de `001_init.sql` incluye los `GRANT` de la Data API. Desde 2026 las tablas nuevas no quedan expuestas solas; sin eso el cliente recibe `permission denied`.
 
-Fotos reales (opcional, reemplazan los placeholders):
+## Fotos
 
-- `web/public/demo/dano-1.jpg` … `dano-12.jpg` y `resuelto-1.jpg`
-- `web/public/onboarding/01-mapa.png` … `05-autoridad.png` (vertical). Si faltan, la bienvenida muestra un ícono.
+`web/public/demo/` y `web/public/landing/` tienen fotos reales del terremoto de 2016 en Manabí, tomadas de Wikimedia Commons. Sus licencias piden atribución, y el pie del landing la muestra.
+
+- `dano-2`, `dano-10`: LocoWiki, CC BY-SA 4.0.
+- `dano-1`, `dano-3` … `dano-9`, `dano-11`, `dano-12`, `resuelto-1`, `landing/hero`, `landing/via`, `landing/reconstruccion`: Agencia de Noticias ANDES, CC BY-SA 2.0.
+
+Las capturas de `web/public/landing/01-mapa.jpg` … `05-autoridad.jpg` son ilustrativas de la app.
 
 ## Local
 

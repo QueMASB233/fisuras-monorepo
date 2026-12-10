@@ -130,34 +130,28 @@ export function MapPage() {
       </div>
 
       <header
-        className="pointer-events-none absolute inset-x-0 top-0 z-20 flex items-start justify-between gap-3 px-4"
+        className="pointer-events-none absolute inset-x-0 top-0 z-20 px-4"
         style={{ paddingTop: 'max(12px, env(safe-area-inset-top))' }}
       >
-        <div className="glass pointer-events-auto flex items-center gap-3 rounded-full py-2 pl-2 pr-4">
+        <div className="glass pointer-events-auto mx-auto flex h-14 max-w-xl items-center gap-2.5 rounded-full pl-2 pr-1.5">
           <Logo size={36} />
-          <div>
-            <div className="text-[17px] font-semibold leading-none tracking-[-0.02em]">Fisura</div>
-            <div className="mt-1 text-[13px] tracking-[0.01em] text-secondary">
-              {totals.active} activos · {totals.critical} críticos
-            </div>
-          </div>
+          <span className="text-[17px] font-semibold tracking-[-0.02em]">Fisura</span>
+          <span className="ml-auto truncate rounded-full bg-white/10 px-3 py-1.5 text-[13px] font-medium tabular-nums">
+            {totals.active} activos · <span className="text-[#FF453A]">{totals.critical} críticos</span>
+          </span>
+          <button
+            type="button"
+            aria-label={isAnonymous ? 'Cuenta y opciones' : 'Tu cuenta'}
+            onClick={() => setMenu(true)}
+            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full transition-transform duration-150 ease-out active:scale-[0.94]"
+          >
+            {isAnonymous ? (
+              <UserRound size={22} strokeWidth={1.75} />
+            ) : (
+              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#0A84FF] text-[15px] font-semibold">{initial}</span>
+            )}
+          </button>
         </div>
-        <button
-          type="button"
-          onClick={() => setMenu(true)}
-          className="glass pointer-events-auto flex h-11 items-center gap-2 rounded-full px-3 active:scale-[0.97]"
-        >
-          {isAnonymous ? (
-            <>
-              <UserRound size={18} strokeWidth={1.75} />
-              <span className="text-[15px] font-semibold">Entrar</span>
-            </>
-          ) : (
-            <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#2c2c2e] text-[15px] font-semibold">
-              {initial}
-            </span>
-          )}
-        </button>
       </header>
 
       <div className="absolute right-4 z-20 flex flex-col gap-3" style={{ top: 'calc(max(12px, env(safe-area-inset-top)) + 76px)' }}>
@@ -205,6 +199,9 @@ export function MapPage() {
       {viewer && <ReportViewer reports={viewer.reports} startIndex={viewer.index} onClose={() => setViewer(null)} />}
 
       <Sheet open={menu} onClose={() => setMenu(false)}>
+        {isAnonymous && (
+          <MenuRow icon={<UserRound size={20} strokeWidth={1.75} />} label="Crear cuenta o iniciar sesión" onClick={() => navigate('/cuenta?tab=registro')} />
+        )}
         <MenuRow icon={<Files size={20} strokeWidth={1.75} />} label="Mis reportes" onClick={() => navigate('/mis-reportes')} />
         <MenuRow icon={<CircleHelp size={20} strokeWidth={1.75} />} label="¿Cómo funciona?" onClick={() => navigate('/bienvenida?replay=1')} />
         <MenuRow icon={<LogOut size={20} strokeWidth={1.75} />} label="Cerrar sesión" danger onClick={() => void signOut()} />

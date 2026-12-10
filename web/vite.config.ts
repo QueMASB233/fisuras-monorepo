@@ -7,7 +7,7 @@ export default defineConfig({
     react(),
     VitePWA({
       registerType: 'autoUpdate',
-      includeAssets: ['icons/*', 'demo/*', 'onboarding/*', 'landing/*'],
+      includeAssets: ['icons/*'],
       manifest: {
         name: 'Fisura — Reporte de daños estructurales',
         short_name: 'Fisura',
@@ -26,6 +26,15 @@ export default defineConfig({
       workbox: {
         navigateFallback: '/index.html',
         runtimeCaching: [
+          {
+            urlPattern: /\/(demo|landing)\/[^/]+\.jpg$/i,
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'fisura-fotos',
+              expiration: { maxEntries: 60, maxAgeSeconds: 60 * 60 * 24 * 30 },
+              cacheableResponse: { statuses: [0, 200] },
+            },
+          },
           {
             urlPattern: /^https:\/\/([a-z]\.)?basemaps\.cartocdn\.com\/.*/i,
             handler: 'CacheFirst',
