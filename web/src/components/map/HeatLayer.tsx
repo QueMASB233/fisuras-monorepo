@@ -1,10 +1,11 @@
 import { useEffect } from 'react';
+import type { Layer } from 'leaflet';
 import { useMap } from 'react-leaflet';
-import L from 'leaflet';
+import { HeatLayer as LeafletHeat } from 'leaflet.heat';
 import { fetchHeatmap } from '../../lib/reports';
 import { percentile } from '../../lib/score';
 
-const gradient: Record<number, string> = {
+const gradient = {
   0.2: '#22c55e',
   0.4: '#eab308',
   0.6: '#f97316',
@@ -16,10 +17,8 @@ export function HeatLayer({ refreshKey, onError }: { refreshKey: number; onError
   const map = useMap();
   useEffect(() => {
     let cancelled = false;
-    let layer: L.Layer | null = null;
-    (window as unknown as { L: typeof L }).L = L;
+    let layer: Layer | null = null;
     void (async () => {
-      await import('leaflet.heat');
       try {
         const points = await fetchHeatmap();
         if (cancelled) return;
@@ -30,7 +29,8 @@ export function HeatLayer({ refreshKey, onError }: { refreshKey: number; onError
           tuples.map((tuple) => tuple[2]),
           0.9,
         );
-        layer = L.heatLayer(tuples, { radius: 28, blur: 22, maxZoom: 12, max: max || 1, gradient });
+        const heat = new LeafletHeat(tuples, { radius: 28, blur: 22, maxZoom: 12, max: max || 1, gradient });
+        layer = heat as unknown as Layer;
         layer.addTo(map);
       } catch {
         if (!cancelled && refreshKey === 0) onError?.();
