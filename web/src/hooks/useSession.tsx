@@ -76,7 +76,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
       async signIn(email, password) {
         if (password.length < 6) return { error: 'La contraseña debe tener al menos 6 caracteres' };
         const { error } = await supabase.auth.signInWithPassword({ email: email.trim(), password });
-        if (error) return { error: authErrorMessage(error.message) };
+        if (error) return { error: authErrorMessage(error) };
         setSession(await refreshSession());
         return { error: null };
       },
@@ -87,10 +87,10 @@ export function SessionProvider({ children }: { children: ReactNode }) {
           password,
           options: { data: { display_name: displayName.trim() } },
         });
-        if (error) return { error: authErrorMessage(error.message) };
+        if (error) return { error: authErrorMessage(error) };
         if (!data.session) {
           const second = await supabase.auth.signInWithPassword({ email: email.trim(), password });
-          if (second.error) return { error: authErrorMessage(second.error.message) };
+          if (second.error) return { error: authErrorMessage(second.error) };
         }
         setSession(await refreshSession());
         return { error: null };
@@ -104,7 +104,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
               return { error: null };
             }
             const { error } = await supabase.auth.signInAnonymously();
-            if (error) return { error: authErrorMessage(error.message) };
+            if (error) return { error: authErrorMessage(error) };
             setSession(await refreshSession());
             return { error: null };
           })().finally(() => {

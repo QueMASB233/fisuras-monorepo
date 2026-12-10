@@ -21,15 +21,26 @@ export function haptic(ms = 10) {
   }
 }
 
-export function authErrorMessage(message: string): string {
-  const m = message.toLowerCase();
-  if (m.includes('invalid login') || m.includes('invalid credentials')) return 'Email o contraseña incorrectos';
-  if (m.includes('already registered') || m.includes('already been registered') || m.includes('user already')) {
+export function authErrorMessage(error: { message: string; code?: string }): string {
+  const code = (error.code ?? '').toLowerCase();
+  const message = error.message.toLowerCase();
+  if (code === 'email_address_not_authorized' || message.includes('not authorized')) {
+    return 'Supabase rechazó el correo. En Authentication → Email apaga Confirm email y crea la cuenta otra vez.';
+  }
+  if (code === 'email_not_confirmed' || message.includes('not confirmed')) {
+    return 'El email no está confirmado. Apaga Confirm email y, en Users, confirma el usuario o créalo de nuevo con Auto Confirm.';
+  }
+  if (code === 'invalid_credentials' || message.includes('invalid login') || message.includes('invalid credentials')) {
+    return 'Email o contraseña incorrectos';
+  }
+  if (code === 'email_exists' || code === 'user_already_exists' || message.includes('already registered') || message.includes('user already')) {
     return 'Ese email ya está registrado';
   }
-  if (m.includes('password')) return 'La contraseña debe tener al menos 6 caracteres';
-  if (m.includes('failed to fetch') || m.includes('network')) return 'Sin conexión. Revisa tu red o la configuración.';
-  if (m.includes('email')) return 'Revisa el email';
+  if (code === 'email_address_invalid') return 'Usa un email real. Supabase rechaza dominios de prueba.';
+  if (code === 'weak_password' || message.includes('password')) return 'La contraseña debe tener al menos 6 caracteres';
+  if (code === 'email_provider_disabled' || code === 'signup_disabled') return 'El registro con email está apagado en Supabase.';
+  if (code === 'over_request_rate_limit' || code === 'over_email_send_rate_limit') return 'Demasiados intentos. Espera un momento.';
+  if (message.includes('failed to fetch') || message.includes('network')) return 'Sin conexión. Revisa tu red o la configuración.';
   return 'No se pudo completar. Intenta de nuevo.';
 }
 
